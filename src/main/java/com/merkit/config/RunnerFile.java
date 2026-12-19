@@ -3,11 +3,13 @@ package com.merkit.config;
 
 import com.merkit.entity.Role;
 import com.merkit.repo.RoleRepository;
-import org.springframework.boot.CommandLineRunner;
+import org.springframework.boot.context.event.ApplicationReadyEvent;
+import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Transactional;
 
 @Component
-public class RunnerFile implements CommandLineRunner {
+public class RunnerFile {
 
     private final RoleRepository roleRepository;
 
@@ -15,18 +17,21 @@ public class RunnerFile implements CommandLineRunner {
         this.roleRepository = roleRepository;
     }
 
-    @Override
-    public void run(String... args) {
-        if (roleRepository.findByRoleName("ADMIN").isEmpty()) {
-            Role admin = new Role();
-            admin.setRoleName("ADMIN");
-            roleRepository.save(admin);
-        }
+    @EventListener(ApplicationReadyEvent.class)
+    @Transactional
+    public void initializeRoles() {
 
-        if (roleRepository.findByRoleName("USER").isEmpty()) {
-            Role user = new Role();
-            user.setRoleName("USER");
-            roleRepository.save(user);
+        createRole("ADMIN", "Administrator with full access");
+        createRole("USER", "Regular user");
+    }
+
+    private void createRole(String roleName, String description) {
+
+        if (roleRepository.findByRoleName(roleName).isEmpty()) {
+            Role role = new Role();
+            role.setRoleName(roleName);
+            role.setDescription(description);
+            roleRepository.save(role);
         }
     }
 }
