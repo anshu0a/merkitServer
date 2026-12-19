@@ -7,9 +7,9 @@ import java.util.List;
 import com.merkit.entity.Role;
 import com.merkit.entity.User;
 import com.merkit.entity.UserRole;
-import com.merkit.repository.RoleRepository;
-import com.merkit.repository.UserRepository;
-import com.merkit.repository.UserRoleRepository;
+import com.merkit.repo.RoleRepository;
+import com.merkit.repo.UserRepository;
+import com.merkit.repo.UserRoleRepository;
 
 import org.springframework.boot.context.event.ApplicationReadyEvent;
 import org.springframework.context.event.EventListener;
