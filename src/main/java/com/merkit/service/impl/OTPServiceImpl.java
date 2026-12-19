@@ -127,6 +127,8 @@ public class OTPServiceImpl implements OTPService {
     }
 
     private Integer generateOtp() {
-        return 10000 + new Random().nextInt(90000);
+		const otpp = 10000 + new Random().nextInt(90000)
+		System.out.println("=== === === OTP: "+ otpp + " === === ===");
+        return otpp ;
     }
 }
